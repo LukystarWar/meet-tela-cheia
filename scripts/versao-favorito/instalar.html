@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Instalar: Meet tela cheia</title>
+<body style="font:18px/1.6 sans-serif;max-width:600px;margin:60px auto;padding:0 20px">
+<h1>Meet em tela cheia</h1>
+<ol>
+<li>Mostre a barra de favoritos (<b>Ctrl+Shift+B</b>).</li>
+<li>Arraste o botão abaixo para a barra.</li>
+<li>Na reunião, clique no favorito e dê duplo clique no vídeo. <b>Esc</b> sai.</li>
+</ol>
+<p><a href="javascript:(()%20%3D%3E%20%7B%0A%20%20const%20avisar%20%3D%20(texto)%20%3D%3E%20%7B%0A%20%20%20%20const%20aviso%20%3D%20document.createElement('div')%3B%0A%20%20%20%20aviso.textContent%20%3D%20texto%3B%0A%20%20%20%20aviso.style.cssText%20%3D%20'position%3Afixed%3Btop%3A16px%3Bleft%3A50%25%3Btransform%3AtranslateX(-50%25)%3Bz-index%3A2147483647%3Bbackground%3A%23202124%3Bcolor%3A%23fff%3Bpadding%3A10px%2016px%3Bborder-radius%3A8px%3Bfont%3A14px%20sans-serif'%3B%0A%20%20%20%20document.body.appendChild(aviso)%3B%0A%20%20%20%20setTimeout(()%20%3D%3E%20aviso.remove()%2C%203000)%3B%0A%20%20%7D%3B%0A%0A%20%20if%20(window.__meetTelaCheia)%20return%20avisar('Tela%20cheia%20j%C3%A1%20est%C3%A1%20ativa%3A%20d%C3%AA%20duplo%20clique.')%3B%0A%20%20window.__meetTelaCheia%20%3D%20true%3B%0A%0A%20%20document.addEventListener('dblclick'%2C%20()%20%3D%3E%20%7B%0A%20%20%20%20if%20(document.fullscreenElement)%20return%20document.exitFullscreen()%3B%0A%20%20%20%20const%20video%20%3D%20%5B...document.querySelectorAll('video')%5D%0A%20%20%20%20%20%20.filter((v)%20%3D%3E%20v.videoWidth%20%26%26%20v.offsetWidth)%0A%20%20%20%20%20%20.sort((a%2C%20b)%20%3D%3E%20b.offsetWidth%20*%20b.offsetHeight%20-%20a.offsetWidth%20*%20a.offsetHeight)%5B0%5D%3B%0A%20%20%20%20if%20(!video)%20return%20avisar('Nenhum%20v%C3%ADdeo%20encontrado.')%3B%0A%20%20%20%20console.log('Resolu%C3%A7%C3%A3o%20recebida%3A'%2C%20video.videoWidth%20%2B%20'x'%20%2B%20video.videoHeight)%3B%0A%20%20%20%20video.style.objectFit%20%3D%20'contain'%3B%0A%20%20%20%20video.requestFullscreen()%3B%0A%20%20%7D%2C%20true)%3B%0A%0A%20%20avisar('Tela%20cheia%20ativada%3A%20d%C3%AA%20duplo%20clique%20no%20v%C3%ADdeo.')%3B%0A%7D)()%3B%0A" style="display:inline-block;background:#1a73e8;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none">Meet tela cheia</a></p>
+</body>
+</html>
